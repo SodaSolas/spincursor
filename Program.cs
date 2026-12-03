@@ -21,6 +21,9 @@ static class Program
         var dump = args.FirstOrDefault(a => a.StartsWith("--dump-cursor="));
         if (dump != null)
         {
+            // 主程序在跑时系统箭头是透明的，这里一还原就和它打架，直接拒绝
+            using (var running = new Mutex(false, "SpinCursor.SingleInstance", out bool created))
+                if (!created) { Environment.ExitCode = 2; return; }
             SystemCursor.Restore();
             var c = CursorImage.CaptureArrow();
             if (c == null) { Environment.ExitCode = 1; return; }
