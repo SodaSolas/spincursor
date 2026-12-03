@@ -507,7 +507,7 @@ static class SystemCursor
         // 32x32 全透明：AND 掩码全 1，XOR 掩码全 0
         var and = Enumerable.Repeat((byte)0xFF, 128).ToArray();
         var xor = new byte[128];
-        var blank = Native.CreateCursor(Marshal.GetHINSTANCE(typeof(SystemCursor).Module), 0, 0, 32, 32, and, xor);
+        var blank = Native.CreateCursor(Native.GetModuleHandle(null), 0, 0, 32, 32, and, xor);
         if (blank == IntPtr.Zero) return;
         Native.SetSystemCursor(blank, Native.OCR_NORMAL); // 系统接管并销毁这个句柄
     }
@@ -550,6 +550,7 @@ static class Native
 
     [StructLayout(LayoutKind.Sequential)]
     public struct ICONINFO { public bool fIcon; public int xHotspot, yHotspot; public IntPtr hbmMask, hbmColor; }
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr GetModuleHandle(string? name);
     [DllImport("user32.dll")] public static extern IntPtr CopyIcon(IntPtr h);
     [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr h);
     [DllImport("user32.dll")] public static extern bool GetIconInfo(IntPtr h, out ICONINFO info);
