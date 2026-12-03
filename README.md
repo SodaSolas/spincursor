@@ -51,3 +51,7 @@ dotnet build -c Release
 - 自己画光标的程序里（部分 Electron / WPF / 游戏）不显示
 - 动画光标只取第一帧；运行中换指针方案要重开
 - 指针图自带的阴影会跟着转
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
