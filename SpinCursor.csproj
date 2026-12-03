@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>SpinCursor</AssemblyName>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
 </Project>
